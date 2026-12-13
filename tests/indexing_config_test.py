@@ -24,6 +24,7 @@ class HeadParser(HTMLParser):
         self.robots: list[str] = []
         self.metadata: dict[str, list[str]] = {}
         self.urls: list[str] = []
+        self.author_links: list[str] = []
         self.structured: list[str] = []
         self.in_structured = False
 
@@ -32,6 +33,8 @@ class HeadParser(HTMLParser):
         for attribute in ('href', 'src'):
             if attrs.get(attribute):
                 self.urls.append(attrs[attribute])
+        if tag == 'a' and 'author' in attrs.get('rel', '').split():
+            self.author_links.append(attrs.get('href', ''))
         if tag == 'meta':
             key = attrs.get('name', attrs.get('property', '')).lower()
             self.metadata.setdefault(key, []).append(attrs.get('content', ''))
@@ -82,6 +85,17 @@ def check_html_contract() -> None:
             fail(filename + ' structured data is invalid JSON')
         if not isinstance(structured, dict) or structured.get('@context') != 'https://schema.org' or structured.get('url') != expected or 'SatSift' not in structured.get('name', ''):
             fail(filename + ' structured data must identify the canonical SatSift page')
+        software = structured if filename == 'index.html' else structured.get('about', {})
+        if software.get('@id') != BASE + '/satsift/#software' or software.get('url') != EXPECTED['index.html']:
+            fail(filename + ' must identify the same SatSift application')
+        if filename in ('index.html', 'docs.html', 'benchmark.html'):
+            author = structured.get('author', {})
+            if author.get('@type') != 'Person' or author.get('name') != 'Sylvester Kaczmarek':
+                fail(filename + ' must name the SatSift author')
+            if author.get('@id') != BASE + '/#person' or author.get('url') != BASE + '/':
+                fail(filename + ' author must reference the canonical personal profile')
+            if parser.author_links != [author['url']]:
+                fail(filename + ' must link to its declared author')
         for url in parser.urls + [value for values in parser.metadata.values() for value in values]:
             path = urlsplit(url).path
             if path.startswith(('/satellite-maneuver-detector', '/tools/satellite-maneuver-detector')):

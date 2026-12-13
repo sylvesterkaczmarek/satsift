@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite the SatSift release you used and credit external data sources separately."
+type: software
+title: SatSift
+authors:
+  - family-names: Kaczmarek
+    given-names: Sylvester
+    orcid: "https://orcid.org/0000-0002-0393-228X"
+version: "3.5.0"
+date-released: "2026-11-22"
+license: Apache-2.0
+repository-code: "https://github.com/sylvesterkaczmarek/satsift"
+url: "https://www.sylvesterkaczmarek.com/satsift/"
