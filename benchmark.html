@@ -12,7 +12,7 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="SatSift Benchmark Status | Satellite Maneuver Screening">
 <meta name="twitter:description" content="SatSift benchmark status, candidate satellite maneuver evidence, source labels, event matching and research limitations.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"SatSift Benchmark Status | Satellite Maneuver Screening","description":"SatSift benchmark status, candidate satellite maneuver evidence, source labels, event matching and research limitations.","url":"https://www.sylvesterkaczmarek.com/satsift/benchmark","inLanguage":"en-GB","isPartOf":{"@type":"WebSite","name":"SatSift","url":"https://www.sylvesterkaczmarek.com/satsift/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"SatSift Benchmark Status | Satellite Maneuver Screening","description":"SatSift benchmark status, candidate satellite maneuver evidence, source labels, event matching and research limitations.","url":"https://www.sylvesterkaczmarek.com/satsift/benchmark","inLanguage":"en-GB","isPartOf":{"@type":"WebSite","name":"SatSift","url":"https://www.sylvesterkaczmarek.com/satsift/"},"about":{"@type":"SoftwareApplication","@id":"https://www.sylvesterkaczmarek.com/satsift/#software","name":"SatSift","url":"https://www.sylvesterkaczmarek.com/satsift/"},"author":{"@type":"Person","@id":"https://www.sylvesterkaczmarek.com/#person","name":"Sylvester Kaczmarek","url":"https://www.sylvesterkaczmarek.com/"}}</script>
 <style>
     :root { --ink:#0f172a; --muted:#4b5563; --soft:#f8fafc; --line:#e5e7eb; --blue:#1d4ed8; --green:#166534; --amber:#92400e; }
     * { box-sizing:border-box; }
@@ -42,7 +42,9 @@
     @media(max-width:760px){ .grid{grid-template-columns:1fr;} body{margin:14px auto;} }
     @media(prefers-reduced-motion:reduce){ html{scroll-behavior:auto;} *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;} }
 </style></head><body>
-<header class="hero"><h1>SatSift benchmark and validation</h1><p>The workbench includes an event-level benchmark runner, a public-evidence seed manifest and deterministic missing-data sensitivity reporting. Label coverage is explicit so unverified periods cannot silently become negative ground truth.</p>
+<header class="hero"><h1>SatSift benchmark and validation</h1>
+<div class="small">By <a href="https://www.sylvesterkaczmarek.com/" rel="author">Sylvester Kaczmarek</a></div>
+<p>The workbench includes an event-level benchmark runner, a public-evidence seed manifest and deterministic missing-data sensitivity reporting. Label coverage is explicit so unverified periods cannot silently become negative ground truth.</p>
 <nav class="nav" aria-label="Related pages"><a class="button" href="/satsift/">Open workbench</a><a class="button" href="/satsift/docs">Documentation</a><a class="button" href="/satsift/accessibility">Accessibility</a></nav></header>
 <main class="stack">
 <section class="card ok"><h2>Implemented in Workbench 3.4.1</h2><ul><li>Event-level matching uses the strongest event point, while detection delay uses event onset / first alarm.</li><li>Explicit <code>event-evidence</code>, <code>confirmed-quiet</code>, <code>fully-labelled</code> and <code>unknown</code> runtime states, with compatibility for publication v1.0 <code>verified-quiet</code> evidence.</li><li>Unknown periods and unmatched predictions under positive-only evidence are excluded from false-positive calculations.</li><li>Precision, F1 and false events per object-month are unavailable unless qualified negative-labelled coverage is supplied.</li><li>Performance breakdown by LEO, MEO, GEO and HEO profile, abstention reporting and deterministic missing-data sensitivity.</li></ul></section>
